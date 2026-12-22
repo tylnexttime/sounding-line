@@ -1,0 +1,112 @@
+# Sounding Line
+
+**A memory for Claude Code that remembers, forgets honestly, and can say what it used to think.**
+
+A sounding line is a weight on a rope. Sailors lowered it to find out how deep the water really was. It cannot flatter you.
+
+This gives Claude a memory that lasts from one session to the next. It lives in one SQLite file on your own computer. It has been in daily use by
+one assistant since early 2026, and in December 2026 we spent a day trying to break it. What we found, mistakes included, is in
+[docs/EVIDENCE.md](docs/EVIDENCE.md). Please read that page before you believe anything on this one.
+
+Free to use, change and ship, under the MIT licence. We want nothing for it.
+
+## What it does
+
+- **Remembers.** Decisions with their reasons, lessons, open questions, people, and a journal if your assistant wants one.
+- **Recalls by the moment.** Describe what is happening, and it searches by meaning and by words. Every result shows its date.
+- **Changes its mind without losing the past.** An old view keeps its end date, the reason, and what replaced it. Three kinds: *I was wrong*, *I see it differently now*, *the world moved on*.
+- **Asks what a new memory is like.** Links are made by the assistant, each with a reason.
+- **Dreams, and checks its dreams.** At night it looks for connections between distant memories. In the morning the assistant judges each one, with a decoy hidden among them. Most do not hold. Those fade, and are never deleted.
+- **Can speak up by itself, but does not yet.** A reminder hook searches on every message. It ships in *shadow mode*: it writes down that it would have spoken, and shows nothing.
+- **Travels, if you want.** Several machines can share one memory through your own Google Drive. Off unless you set it up.
+
+## Install
+
+You need Python 3.9 or later and [Claude Code](https://code.claude.com/docs). No admin rights. Download or clone this repository, open a terminal in its folder, then:
+
+**Windows**
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1 -Hooks
+```
+
+**Linux, macOS** (Debian and Ubuntu also need `sudo apt install python3-venv`)
+```sh
+sh setup.sh --hooks
+```
+
+Then open a new terminal, restart Claude Code, and say good morning.
+
+What setup does: it creates the memory in `~/.claudetyl`, installs four small Python packages into their own environment, downloads a 91 MB language model
+for the meaning search (checked against a fixed fingerprint), copies three skills to `~/.claude/skills`, and makes `ct` a command. With `--hooks` it also adds three hooks to
+Claude Code's settings, after making a copy of them. `ct install_hooks.py --remove` takes them out again.
+
+It never overwrites a memory, a skill, or your `CLAUDE.md`. **If you already have a `CLAUDE.md`**, ours is put beside it as `CLAUDE.md.memory-section`. Add it to yours by hand: without it, Claude does not know
+that it has a memory.
+
+Skip parts with `--no-model`, `--no-packages` or `--no-path` (Windows: `-NoModel`, `-NoPackages`, `-NoPath`). Without the packages, recall works by words only.
+
+**Coming from version 3.1?** Close Claude Code, then `python upgrade.py --dry-run`, then `python upgrade.py`. It works on a copy, compares every row, and keeps your old file. If several machines share the
+memory, sync them all with the old version first, then upgrade all of them before the next sync.
+
+## Tested on
+
+Windows 11 with Python 3.11 to 3.14. Linux (Ubuntu, Python 3.14) without the optional packages, so search by meaning is untested there. **Not tested:** macOS, Python 3.9 and 3.10, and the two downloads during setup (the packages and the model), which were only tried against local copies. If you try one of these,
+please tell us what happened.
+
+## A day with it
+
+| When | What the assistant does |
+|---|---|
+| Good morning | Loads who it is and what happened lately, and looks back at last night's dreams (`memory-wake`) |
+| "Haven't we solved this before?" | `ct recall.py --situation "what is happening, in one to three sentences"` (`memory-recall`) |
+| It turns out it was wrong | `ct connect.py change OLD wrong NEW "why"` |
+| Good night | Saves what was learned, asks what each new memory is like, perhaps dreams (`memory-wrap`) |
+
+You do not need to learn the commands. The skills teach them to your assistant.
+
+## Hints from living with one
+
+1. **Let the assistant write its own memories.** You can always read, correct and delete them.
+2. **Ask it to say "I used to think".** If a rule changes, say so and say why. The reason is what stops the old mistake from coming back.
+3. **A preference has a date.** "You like short answers" may have been true in March.
+4. **Treat recall as candidates, not answers.** In our tests about one result in seven helped with what came next.
+5. **Do not switch the reminder on until you have judged its log,** by what happened next and not by the text it searched with. Our own first test made that mistake.
+6. **The automatic tidy-up is switched off for a reason.** Ours once hid 1,230 good memories.
+7. **Let it choose where it dreams.** One line in `~/.claudetyl/edge/dream-world.txt` sets the scene for one night. No line means ordinary sleep.
+8. **Back it up.** It is one file. Copy it while nothing is using it, or use `ct claude_drive_sync.py local-backup`.
+
+## Your data
+
+- Everything stays on your computer, unless you set up the Drive sync, which uses your own Drive.
+- **Dreaming sends pairs of memories to Claude**, through your own Claude Code. Recall, the reminder and the search model run on your machine.
+- A guard refuses to store things that look like passwords, keys or tokens. It is a net, not a wall: do not tell your assistant secrets and expect a filter to catch them all.
+- The file is not encrypted. Anyone who can read your files can read it.
+- Ask your assistant what it remembers about you, whenever you like. `ct recall.py --what-do-you-hold` gives an overview. To remove everything, take out the hooks and delete `~/.claudetyl` and the three `memory-*` skills.
+
+If your assistant writes about other people, remember that they did not agree to it. The skills say so too.
+
+## Known limits
+
+- On Windows, `%NAME%` and some quote marks in a command line are changed before `ct` sees them. Use `--situation-file` or `--file` for such text.
+- When two machines have both changed one memory, the second to sync sees a conflict to resolve. Nothing is merged by guessing.
+- The reminder knows a memory only after `ct embed_missing.py` has run.
+- **We have not shown that any of this makes an assistant's work better.** We have tested whether it finds the right memory. That is a different question, and an open one.
+
+## For maintainers
+
+```
+python tests/run_all.py                                 everything, on invented data, without network or model calls
+python tools/build_template.py --denylist FILE          after every change in src/
+python tools/privacy_check.py --denylist FILE [FOLDER]  before every release
+```
+
+The code lives twice: as plain files in `src/`, and inside the template database, so that a memory carries the code that can read it. A test checks that both are the same.
+The word list for the privacy check is yours to write, and must not be in the repository.
+
+## Older versions
+
+Version 3.1 has been withdrawn. If you have it, please upgrade as described above.
+
+## Licence
+
+MIT. Use it, change it, sell it, build it into something better. If you find out that we are wrong about something, that is the best thing you could send us.

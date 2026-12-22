@@ -1,0 +1,15 @@
+#!/bin/sh
+# ct - run a script of the Claude memory with the Python that belongs to it.
+#   ct recall.py --situation "..."
+# A bare `python` may be another one, without the packages: then recall quietly gets worse. So never use it; use ct.
+# Windows twin: ct.cmd, beside this file.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+: "${CLAUDETYL_HOME:=$here}"
+export CLAUDETYL_HOME
+for py in "$CLAUDETYL_HOME/workspace/venv/bin/python" "$CLAUDETYL_HOME/workspace/venv/Scripts/python.exe"; do
+    if [ -x "$py" ]; then
+        exec "$py" "$CLAUDETYL_HOME/workspace/ct_run.py" "$@"
+    fi
+done
+echo "ct: there is no Python under $CLAUDETYL_HOME/workspace/venv; run the setup again" >&2
+exit 127

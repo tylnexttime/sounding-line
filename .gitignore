@@ -1,0 +1,15 @@
+# A memory is private: never commit one. The empty template is the only database here.
+*.db
+*.db-wal
+*.db-shm
+*.db.*
+!claude-memory-template.db
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
