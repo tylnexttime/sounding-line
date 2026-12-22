@@ -79,6 +79,8 @@ You do not need to learn the commands. The skills teach them to your assistant.
 
 - Everything stays on your computer, unless you set up the Drive sync, which uses your own Drive.
 - **Dreaming sends pairs of memories to Claude**, through your own Claude Code. Recall, the reminder and the search model run on your machine.
+- **The reminder keeps a log** in `~/.claudetyl/edge/nudge-log.jsonl`: the time, a session ID, a short fingerprint of your message, and the IDs and scores of the memories it
+  would have shown. Never the text of either. If it fails, a short error message.
 - A guard refuses to store things that look like passwords, keys or tokens. It is a net, not a wall: do not tell your assistant secrets and expect a filter to catch them all.
 - The file is not encrypted. Anyone who can read your files can read it.
 - Ask your assistant what it remembers about you, whenever you like. `ct recall.py --what-do-you-hold` gives an overview. To remove everything, take out the hooks and delete `~/.claudetyl` and the three `memory-*` skills.
