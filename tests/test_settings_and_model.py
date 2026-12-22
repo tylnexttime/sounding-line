@@ -49,7 +49,7 @@ h.check('everything else is as it was', {k: v for k, v in new.items() if k != 'h
 with open(os.path.join(a.claude, backups()[0]), encoding='utf-8') as fh:
     h.check('the file as it was is kept', len(backups()) == 1 and json.load(fh) == mine)
 with open(os.path.join(paths.EDGE_DIR, 'nudge-mode.txt'), encoding='utf-8') as fh:
-    h.check('the prompt hook starts in shadow', fh.read().strip() == 'shadow')
+    h.check('the reminder starts switched off', fh.read().strip() == 'off')
 with open(PATH, encoding='utf-8') as fh:
     h.check('accents stay readable', 'žlutý kůň' in fh.read())
 code, text = go()

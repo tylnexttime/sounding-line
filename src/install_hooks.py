@@ -7,7 +7,7 @@
     ct install_hooks.py --remove       take them out again
 
 PreCompact         before a long conversation is shortened: save a checkpoint, and give new memories their vector
-UserPromptSubmit   memory_nudge_hook.py, which starts in SHADOW: it shows nothing and only writes down what it would say
+UserPromptSubmit   memory_nudge_hook.py, a reminder that starts switched OFF; its first lines say why, and how to try it
 
 Everything else in the file stays as it is, a dated copy is made first, and a file that is not valid JSON is not touched.
 Restart Claude Code afterwards.
@@ -125,8 +125,8 @@ def main(argv):
     if not remove and not os.path.exists(mode):
         os.makedirs(paths.EDGE_DIR, exist_ok=True)
         with open(mode, 'w', encoding='utf-8') as fh:
-            fh.write('shadow\n')
-    print('Hooks %s. Restart Claude Code.' % ('removed' if remove else 'in place; the prompt hook is in: ' + open(
+            fh.write('off\n')
+    print('Hooks %s. Restart Claude Code.' % ('removed' if remove else 'in place; the reminder is: ' + open(
         mode, encoding='utf-8').read().strip()))
     return 0
 

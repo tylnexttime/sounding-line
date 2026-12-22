@@ -11,6 +11,8 @@
                                                     changed   it was true of me then; I see it differently now
                                                     outdated  I was right, and the world moved on
     ct connect.py story NAME                  how a view changed, oldest first
+    ct connect.py ended "NAME,OTHER NAME" "what it was, in one sentence" [HOW MANY]
+                                              something is over (a service, a rule, a job): which memories still name it?
 
 An association is made when a memory forms: that is the moment to ask what it reminds you of. And when a view changes,
 keep both: what I used to think, until when, what I think now, and why. A note that is corrected by overwriting it
@@ -21,6 +23,7 @@ replaced it. A link is a row in shard_relationships; the end of a view is `belie
 """
 import datetime
 import json
+import re
 import sqlite3
 import sys
 import uuid
@@ -159,9 +162,33 @@ def pending(conn, db_path, days=2):
     return [r[1] for r in rows]
 
 
+def ended(db_path, words, what, most=20):
+    """The memories that name something that has ended, nearest first. It lists; it changes nothing.
+
+    In our own memory 27% of such memories would have misled, against 3% of those that named things still in use. So most of
+    the list is fine as it is, and each one needs a look: see experiments/EXPERIMENTS.md.
+    """
+    names = [w.strip() for w in words.split(',') if w.strip()]
+    if not names:
+        raise Refused('give at least one name to look for')
+    names_it = re.compile('|'.join(r'(?<![^\W_])%s(?![^\W_])' % re.escape(w.lower()) for w in names))
+    corpus = recall_core.Corpus(db_path)
+    ranked = recall_core.whole_situation(corpus, what + ' ' + ' '.join(names))[0]
+    rows = [i for i in ranked if corpus.ids[i] not in corpus.beliefs and names_it.search(
+        ' '.join((corpus.names[i], corpus.summaries[i], corpus.bodies[i])).lower())]
+    print('%d memor%s still held name%s it; here %s %d, nearest first. Most are probably fine: a dated record of what happened '
+          'does not mislead.\nFor each, ask: read alone today, would it send me wrong? If so:\n'
+          '  ct connect.py change NAME outdated WHAT-REPLACED-IT "why" [date]\n' % (
+              len(rows), *(('y', 's', 'is') if len(rows) == 1 else ('ies', '', 'are')), min(most, len(rows))))
+    for i in rows[:most]:
+        print('%s  %s\n            %s' % (corpus.created[i][:10], corpus.names[i], recall_core.short(corpus.summaries[i], 260)))
+    return [corpus.names[i] for i in rows]
+
+
 def main(argv):
     paths.utf8_console()
-    shape = {'pending': (0, 1), 'near': (1, 1), 'link': (4, 4), 'nothing': (1, 1), 'change': (4, 5), 'story': (1, 1)}
+    shape = {'pending': (0, 1), 'near': (1, 1), 'link': (4, 4), 'nothing': (1, 1), 'change': (4, 5), 'story': (1, 1),
+             'ended': (2, 3)}
     if not argv or argv[0] not in shape or not shape[argv[0]][0] <= len(argv) - 1 <= shape[argv[0]][1]:
         print(__doc__)
         return 2
@@ -177,6 +204,8 @@ def main(argv):
                 pass
             for day, name, summary in near(recall_core.Corpus(db), text, skip=skip, k=6):
                 print('%s  %s\n            %s' % (day, name, summary))
+        elif cmd == 'ended':
+            ended(db, a[0], a[1], int(a[2]) if len(a) > 2 else 20)
         elif cmd == 'pending':
             pending(conn, db, int(a[0]) if a else 2)
         else:

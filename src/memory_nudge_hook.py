@@ -3,16 +3,17 @@
 """memory_nudge_hook.py -- a memory that speaks up by itself, rarely. A UserPromptSubmit hook (see install_hooks.py).
 
 Remembering to remember is the step that fails. So every message is searched; if the better of the top two memories has
-a meaning similarity of at least 0.48, the hook speaks, and otherwise it says nothing. On 50 messages it had never seen
-it stayed silent 38 times and spoke 12 times. 8 of those 12 were called useful, but judged only against the message that
-was searched with, so that is probably too kind; see docs/EVIDENCE.md. Therefore it starts in SHADOW.
+a meaning similarity of at least 0.48, the hook speaks, and otherwise it says nothing.
+
+IT SHIPS SWITCHED OFF, because in our own memory it did not earn its place. At 91 past moments when it would have spoken,
+judges who could see what happened next said it would have improved the next step 2 times, and misled 6 times; see
+docs/EVIDENCE.md. Yours may be different. To find out, run experiments/reminder.py. It replays your past messages, so
+nothing has to be switched on first.
 
 The mode is one word in <memory home>/edge/nudge-mode.txt. No file = off.
   off     does nothing
   shadow  works in the background and only writes down what it would have said: shows nothing, delays nothing
   on      prints at most two one-line memories, dated; never the same one twice in a conversation
-Look at edge/nudge-log.jsonl for a week, then decide.
-
 It opens the memory read-only, logs a hash of the message and never its text, and any error means silence.
 """
 import hashlib

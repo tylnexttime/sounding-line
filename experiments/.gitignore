@@ -1,0 +1,4 @@
+# Everything made from your memory or your conversations is private.
+out/
+*.jsonl
+key.json

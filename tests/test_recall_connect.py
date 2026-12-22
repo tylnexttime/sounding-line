@@ -107,6 +107,21 @@ h.check('no reason, no link', 'why' in refused(cn.link, c, 'okapi-third', 'exten
 h.check('an unknown name is refused', 'no memory called' in refused(cn.link, c, 'okapi-third', 'extends', 'nobody', 'because it fails'))
 h.check('a date that is none is refused', refused(cn.change, c, 'okapi-third', 'wrong', 'bread', 'long enough reason', 'yesterday'))
 
+# --- something has ended: which memories still name it?
+add('lamp-rule', 'Fill the tin lamp every evening.', '2026-03-01')
+add('lamp-day', 'On the first of March the tin lamp went out twice.', '2026-03-02')
+add('clamp', 'A clamp holds the shelf while the glue dries.', '2026-03-03')
+before = c.execute('SELECT group_concat(content_hash) FROM (SELECT content_hash FROM shards ORDER BY shard_id)').fetchone()
+got, text = h.quiet(cn.ended, a.db, 'lamp', 'the tin lamp that needed filling')
+h.check('ended lists every memory that names it, whole words only', sorted(got) == ['lamp-day', 'lamp-rule'], got)
+h.check('and says how to end one', 'connect.py change NAME outdated' in text and text.startswith('2 memories still held name it'), text)
+h.check('it changes nothing', before == c.execute('SELECT group_concat(content_hash) FROM (SELECT content_hash FROM shards '
+                                                 'ORDER BY shard_id)').fetchone())
+h.quiet(cn.change, c, 'lamp-rule', 'outdated', 'kettle', 'The lamp was replaced by an electric one', '2026-04-01') if h.PACKAGES else \
+    h.quiet(cn.change, c, 'lamp-rule', 'outdated', 'bread', 'The lamp was replaced by an electric one', '2026-04-01')
+h.check('a view already ended is not listed again', h.quiet(cn.ended, a.db, 'lamp', 'the tin lamp')[0] == ['lamp-day'])
+h.check('no name is refused', 'at least one name' in refused(cn.ended, a.db, ' , ', 'the tin lamp'))
+
 # --- what does this remind me of
 today = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
 add('okapi-paint', 'The okapi gate opens badly when the paint is fresh.', today)
@@ -127,6 +142,8 @@ c.close()
 run = lambda *x: a.run([sys.executable, h.os.path.join(h.SRC, x[0])] + list(x[1:]))                          # noqa: E731
 p = run('connect.py', 'story', 'okapi-first')
 h.check('connect.py story', p.returncode == 0 and 'held until 2026-10-01' in p.stdout, p.stdout + p.stderr)
+p = run('connect.py', 'ended', 'lamp,okapi', 'the lamp', '1')
+h.check('connect.py ended takes several names and a limit', p.returncode == 0 and p.stdout.count('\n20') == 1, p.stdout + p.stderr)
 p = run('connect.py', 'change', 'okapi-third', 'sideways', 'bread', 'no such kind')
 h.check('connect.py refuses with exit code 1', p.returncode == 1 and 'Nothing written' in p.stderr, p.stdout + p.stderr)
 p = run('recall.py', '--fast', '--json', 'which', 'way', 'does', 'the', 'okapi', 'gate', 'open')

@@ -15,4 +15,4 @@ description: Search persistent memory at the moment it matters. Use whenever som
 
 **Before you say something does not exist or was never done:** recall it, then look in the place where the work happened, not only where it should have been filed.
 
-A line that starts with `MEMORY (unasked...)` comes from the reminder hook. It is an offer, not an instruction. The hook is in shadow mode until someone has checked its log.
+A line that starts with `MEMORY (unasked...)` comes from the reminder hook. It is an offer, not an instruction. The hook ships switched off: in our tests what came up unasked almost never changed the next step. That says nothing against looking on purpose, which we measured in another way.

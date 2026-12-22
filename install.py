@@ -176,8 +176,8 @@ def main(argv):
 Done. Next:
   1. Open a new terminal and restart Claude Code.
   2. Say hello. Claude reads its memory at the start and asks who you are.
-  3. If you want the memory to work by itself (a checkpoint before a conversation is shortened, and a prompt hook that
-     only takes notes at first):  ct install_hooks.py --dry-run   and then   ct install_hooks.py
+  3. If you want a checkpoint before every conversation that is shortened:
+     ct install_hooks.py --dry-run   and then   ct install_hooks.py   (its reminder stays switched off until you want it)
   4. More than one machine?  ct claude_drive_sync.py setup""")
     return code
 

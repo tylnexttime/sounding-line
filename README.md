@@ -8,6 +8,9 @@ This gives Claude a memory that lasts from one session to the next. It lives in 
 one assistant since early 2026, and in December 2026 we spent a day trying to break it. What we found, mistakes included, is in
 [docs/EVIDENCE.md](docs/EVIDENCE.md). Please read that page before you believe anything on this one.
 
+**Building a memory of your own?** [experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md) lists what has already been checked: what we adopted, what we dropped, and what was too small to tell. The code to repeat the main tests on
+your own memory is beside it.
+
 Free to use, change and ship, under the MIT licence. We want nothing for it.
 
 ## What it does
@@ -17,7 +20,8 @@ Free to use, change and ship, under the MIT licence. We want nothing for it.
 - **Changes its mind without losing the past.** An old view keeps its end date, the reason, and what replaced it. Three kinds: *I was wrong*, *I see it differently now*, *the world moved on*.
 - **Asks what a new memory is like.** Links are made by the assistant, each with a reason.
 - **Dreams, and checks its dreams.** At night it looks for connections between distant memories. In the morning the assistant judges each one, with a decoy hidden among them. Most do not hold. Those fade, and are never deleted.
-- **Can speak up by itself, but does not yet.** A reminder hook searches on every message. It ships in *shadow mode*: it writes down that it would have spoken, and shows nothing.
+- **Can list what an ending leaves behind.** A service, a rule or a job is over: `ct connect.py ended` shows the memories that still name it, for you to judge.
+- **Does not speak up by itself.** A reminder that searches on every message is included and switched off. At 91 real moments it would have helped twice and misled six times.
 - **Travels, if you want.** Several machines can share one memory through your own Google Drive. Off unless you set it up.
 
 ## Install
@@ -45,6 +49,8 @@ that it has a memory.
 
 Skip parts with `--no-model`, `--no-packages` or `--no-path` (Windows: `-NoModel`, `-NoPackages`, `-NoPath`). Without the packages, recall works by words only.
 
+**Coming from version 8.0?** Close Claude Code and run `python upgrade.py`. Your memories stay as they are; only the code changes. The reminder keeps the mode it had: to switch it off, write `off` in `~/.claudetyl/edge/nudge-mode.txt`. Skills you already have are not replaced: copy `skills/memory-recall/SKILL.md` over yours if you never changed it.
+
 **Coming from version 3.1?** Close Claude Code, then `python upgrade.py --dry-run`, then `python upgrade.py`. It works on a copy, compares every row, and keeps your old file. If several machines share the
 memory, sync them all with the old version first, then upgrade all of them before the next sync.
 
@@ -70,10 +76,12 @@ You do not need to learn the commands. The skills teach them to your assistant.
 2. **Ask it to say "I used to think".** If a rule changes, say so and say why. The reason is what stops the old mistake from coming back.
 3. **A preference has a date.** "You like short answers" may have been true in March.
 4. **Treat recall as candidates, not answers.** In our tests about one result in seven helped with what came next.
-5. **Do not switch the reminder on until you have judged its log,** by what happened next and not by the text it searched with. Our own first test made that mistake.
+5. **Leave the reminder off unless your own test says otherwise,** and judge it by what happened next, not by the text it searched with. Our first test made that mistake and praised it.
 6. **The automatic tidy-up is switched off for a reason.** Ours once hid 1,230 good memories.
 7. **Let it choose where it dreams.** One line in `~/.claudetyl/edge/dream-world.txt` sets the scene for one night. No line means ordinary sleep.
 8. **Back it up.** It is one file. Copy it while nothing is using it, or use `ct claude_drive_sync.py local-backup`.
+9. **When something ends, ask what still names it:** `ct connect.py ended "old service,its other name" "what it was, in one sentence"`. About one in four of ours would have misled.
+10. **Watch the size of `MEMORY.md`,** Claude Code's own index, if you use one. A session loads its first 200 lines or 25 KB and cuts the rest. Ours had reached 86% before anyone looked. (We checked after reading the [notes of parkerzhang-claude](https://github.com/parkerzhang-claude/parkerzhang-claude/blob/main/memory-notes.en.md).)
 
 ## Your data
 
@@ -89,6 +97,7 @@ If your assistant writes about other people, remember that they did not agree to
 
 ## Known limits
 
+- **It is built for English.** The model for the search by meaning knows English only, and the search by words splits on spaces, so languages written without them will work badly. In other languages expect poor results. We have not tested it.
 - On Windows, `%NAME%` and some quote marks in a command line are changed before `ct` sees them. Use `--situation-file` or `--file` for such text.
 - When two machines have both changed one memory, the second to sync sees a conflict to resolve. Nothing is merged by guessing.
 - The reminder knows a memory only after `ct embed_missing.py` has run.
