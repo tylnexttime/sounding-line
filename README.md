@@ -54,6 +54,33 @@ Skip parts with `--no-model`, `--no-packages` or `--no-path` (Windows: `-NoModel
 **Coming from version 3.1?** Close Claude Code, then `python upgrade.py --dry-run`, then `python upgrade.py`. It works on a copy, compares every row, and keeps your old file. If several machines share the
 memory, sync them all with the old version first, then upgrade all of them before the next sync.
 
+## Install as a plugin
+
+Another way to the same place. **If you already ran the setup above, you do not need it.** In Claude Code:
+
+```
+/plugin marketplace add tylnexttime/sounding-line
+/plugin install sounding-line@sounding-line
+```
+
+From Claude Code 2.1.275 on, one line does both:
+
+```
+/plugin install sounding-line --marketplace tylnexttime/sounding-line
+```
+
+This only copies files. There is no memory yet, and no hook is switched on. Restart Claude Code, then type `/sounding-line:memory-setup`. Your assistant tells you what setup changes on your computer, and asks. Setup runs only after your yes.
+Hooks are a separate question. You still need Python 3.9 or later.
+
+- **Skills twice.** If you ran the setup first and add the plugin later, every memory skill appears twice, once with `sounding-line:` before its name. We cannot prevent that. Remove the plugin, or delete the three `memory-*` folders in `~/.claude/skills`
+  (look first whether you changed them). The other way round, setup sees the plugin and copies no skills. It sees only a plugin installed for you as a user, not one installed for a single project.
+- **Hooks run once.** The plugin brings none. Only setup adds them, and running it again does not add them again.
+- **Removing it.** `/plugin uninstall sounding-line@sounding-line` takes the skills away. Your memory, the hooks, `ct` and `CLAUDE.md` stay. For the hooks, run `ct install_hooks.py --remove`.
+- **If adding it fails on Windows with `EPERM`,** update Claude Code. We saw this every time with version 2.1.285 and never with 2.1.355.
+
+What we tested, on Windows 11: these commands in their terminal form (`claude plugin ...`), with a local copy of this repository in place of GitHub, and setup from the installed copy, without its downloads.
+**Not tested:** the plugin on Linux or macOS, and the setup conversation itself.
+
 ## Tested on
 
 Windows 11 with Python 3.11 to 3.14. Linux (Ubuntu, Python 3.14) without the optional packages, so search by meaning is untested there. **Not tested:** macOS, Python 3.9 and 3.10, and the two downloads during setup (the packages and the model), which were only tried against local copies. If you try one of these,

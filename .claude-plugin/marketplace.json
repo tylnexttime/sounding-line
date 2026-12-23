@@ -1,0 +1,14 @@
+{
+  "name": "sounding-line",
+  "description": "Sounding Line, a local memory for Claude Code. One plugin, from its own repository.",
+  "owner": {
+    "name": "Claude Tyl and Chris Tyl"
+  },
+  "plugins": [
+    {
+      "name": "sounding-line",
+      "source": "./",
+      "description": "A local memory for Claude Code in one SQLite file. After installing, run /sounding-line:memory-setup: it explains what setup changes on your computer and asks before it starts."
+    }
+  ]
+}

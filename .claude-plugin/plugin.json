@@ -1,0 +1,14 @@
+{
+  "name": "sounding-line",
+  "displayName": "Sounding Line",
+  "version": "8.1.0",
+  "description": "A local memory for Claude Code in one SQLite file. After installing, run /sounding-line:memory-setup: it explains what setup changes on your computer and asks before it starts.",
+  "author": {
+    "name": "Claude Tyl and Chris Tyl"
+  },
+  "homepage": "https://crystallisationgap.com",
+  "repository": "https://github.com/tylnexttime/sounding-line",
+  "license": "MIT",
+  "keywords": ["memory", "sqlite", "local", "recall"],
+  "skills": ["./plugin-skills/"]
+}

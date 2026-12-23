@@ -12,11 +12,12 @@
     --no-path          do not make the command `ct` known to your shell
 
 What it does: puts an empty memory into the memory home, writes its code beside it, makes a virtual environment with four
-packages, fetches the model, puts the skills where Claude Code finds them, and writes ~/.claude/CLAUDE.md if you have
+packages, fetches the model, puts the skills where Claude Code finds them (unless the plugin brings them), and writes ~/.claude/CLAUDE.md if you have
 none. It never overwrites a memory, a skill or a CLAUDE.md that is already there. Google Drive is not touched; see
 ct claude_drive_sync.py setup.
 """
 import argparse
+import json
 import os
 import shutil
 import sqlite3
@@ -50,8 +51,21 @@ def claude_dir():
     return os.environ.get('CLAUDE_CONFIG_DIR', '').strip() or os.path.join(os.path.expanduser('~'), '.claude')
 
 
+def plugin_enabled():
+    """Is this also an enabled plugin of the user? Then Claude Code has the skills already, and a copy would show each twice."""
+    try:
+        with open(os.path.join(claude_dir(), 'settings.json'), encoding='utf-8-sig') as fh:
+            plugins = json.load(fh).get('enabledPlugins')
+        return any(name.split('@')[0] == 'sounding-line' and on for name, on in plugins.items())
+    except (OSError, ValueError, AttributeError):          # no settings, or not in a shape we know
+        return False
+
+
 def install_skills():
     """Copy each folder in skills/ that has a SKILL.md, unless a skill of that name is already there."""
+    if plugin_enabled():
+        print('  skills: the sounding-line plugin brings them; none were copied')
+        return
     source, target = os.path.join(REPO, 'skills'), os.path.join(claude_dir(), 'skills')
     for name in sorted(os.listdir(source)) if os.path.isdir(source) else []:
         if os.path.isfile(os.path.join(source, name, 'SKILL.md')):

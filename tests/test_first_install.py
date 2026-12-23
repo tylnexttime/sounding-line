@@ -220,6 +220,30 @@ h.check('a skill you have is kept, a missing one is added', read('skills', 'memo
         read('skills', 'memory-recall', 'SKILL.md') == 'the shipped one\n' and
         not os.path.exists(os.path.join(c.claude, 'skills', 'no-skill-file')))
 
+# The plugin
+def manifest(name):
+    with open(os.path.join(h.REPO, '.claude-plugin', name), encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+plugin, market = manifest('plugin.json'), manifest('marketplace.json')
+with open(os.path.join(h.REPO, 'VERSION'), encoding='utf-8') as fh:
+    h.check('the plugin has the version of this release, and the marketplace lists it by its name',
+            plugin['version'] == fh.read().strip() and [x['name'] for x in market['plugins']] == [plugin['name']])
+h.check('the plugin switches nothing on by itself: no hooks, no servers, no monitors', not (
+    {'hooks', 'mcpServers', 'lspServers', 'experimental', 'channels'} & (set(plugin) | set(market['plugins'][0]))) and
+    not any(os.path.exists(os.path.join(h.REPO, x)) for x in ('hooks', 'monitors', '.mcp.json', '.lsp.json', 'bin')))
+for name, enabled, copied in (('with the plugin', {'sounding-line@sounding-line': True}, False),
+                              ('with the plugin switched off', {'sounding-line@sounding-line': False}, True),
+                              ('with another plugin', {'other@sounding-line': True}, True)):
+    e = h.Home(name)
+    os.makedirs(e.claude)
+    with open(os.path.join(e.claude, 'settings.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'enabledPlugins': enabled}, fh)
+    p = e.install('--no-model')
+    h.check('setup %s: the skills are %s' % (name, 'copied' if copied else 'not there twice'), p.returncode == 0 and
+            os.path.exists(os.path.join(e.claude, 'skills', 'memory-wake')) == copied, p.stdout + p.stderr)
+
 # One file, one mind: only the database, and Python
 d = h.Home('phoenix')
 os.makedirs(d.memory)
