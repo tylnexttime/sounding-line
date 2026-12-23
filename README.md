@@ -78,7 +78,7 @@ Hooks are a separate question. You still need Python 3.9 or later.
 - **Removing it.** `/plugin uninstall sounding-line@sounding-line` takes the skills away. Your memory, the hooks, `ct` and `CLAUDE.md` stay. For the hooks, run `ct install_hooks.py --remove`.
 - **If adding it fails on Windows with `EPERM`,** update Claude Code. We saw this every time with version 2.1.285 and never with 2.1.355.
 
-What we tested, on Windows 11: these commands in their terminal form (`claude plugin ...`), with a local copy of this repository in place of GitHub, and setup from the installed copy, without its downloads.
+What we tested, on Windows 11: these commands in their terminal form (`claude plugin ...`), from GitHub on 23 December 2026, and setup from an installed copy, without its downloads.
 **Not tested:** the plugin on Linux or macOS, and the setup conversation itself.
 
 ## Tested on
