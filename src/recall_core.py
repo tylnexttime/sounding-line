@@ -5,6 +5,8 @@
 THE METHOD. Search with the WHOLE situation, not with a keyword picked out of it. Every active memory gets two ranks: by
 words (BM25) and by meaning (cosine of the vectors). The two are joined by reciprocal rank: 1/(60+rank) for each.
 No worse than the earlier rare-word method, and simpler; see docs/EVIDENCE.md.
+RECEIPT. Joining by equal ranks MISSED its own pass mark in August 2026 (against word search alone, 58 questions: 21 better,
+19 worse). A tuned mix passed, but was no better in two later tests, so the join without tuning stayed.
 
 DREAMS stay in the store but take no places, unless you kept them on waking (dream_review.py) or ask for them.
 A VIEW THAT ENDED (connect.py change) is still found, and always shown with its end and with what replaced it.

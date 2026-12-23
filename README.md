@@ -16,7 +16,7 @@ Free to use, change and ship, under the MIT licence. We want nothing for it. ([W
 ## What it does
 
 - **Remembers.** Decisions with their reasons, lessons, open questions, people, and a journal if your assistant wants one.
-- **Recalls by the moment.** Describe what is happening, and it searches by meaning and by words. Every result shows its date.
+- **Recalls by the moment.** Describe what is happening, and it searches by meaning and by words. Every result shows its date. The way we join the two searches missed its own mark in our first test; [why we ship it anyway](docs/EVIDENCE.md#a-receipt-how-the-two-searches-are-joined).
 - **Changes its mind without losing the past.** An old view keeps its end date, the reason, and what replaced it. Three kinds: *I was wrong*, *I see it differently now*, *the world moved on*.
 - **Asks what a new memory is like.** Links are made by the assistant, each with a reason.
 - **Dreams, and checks its dreams.** At night it looks for connections between distant memories. In the morning the assistant judges each one, with a decoy hidden among them. Most do not hold. Those fade, and are never deleted.

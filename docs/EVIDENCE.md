@@ -46,6 +46,11 @@ reader checked it first. (The method is from the public notes of [parkerzhang-cl
 Searching by words alone found 29, by meaning alone 37 (an extra look that we had not planned beforehand). Mixing the two searches with our older, tuned weights gave 42 of 90 as well: two gained, two lost.
 The author saw the right memory while writing, so these questions are easier than real ones. On the other hand, only one memory counted as right.
 
+### A receipt: how the two searches are joined
+
+We join the two lists by equal ranks. When we first tested that, in August 2026, it **missed its own pass mark**: on 58 questions it did better than word search alone 21 times, and worse 19 times. A tuned mix passed.
+We ship equal ranks because the tuned mix was no better in two later tests, and because equal ranks need no tuning. If your questions share many words with your memories, word search alone may serve you better: on our older questions of that kind it did.
+
 We had hoped to make recall say "probably nothing here". A line on the similarity marked all 14 unanswerable questions in the second half, and also 4 good results, one more than allowed. So it failed, narrowly: with two
 questions counted that our memory could in fact answer, a lower line would have passed. That lower line would never have spoken at 40 real moments, where the weakest best match was 0.42 against a line of 0.38. The line that failed, 0.43, would have
 marked at least one of them. It can tell another subject from ours. It cannot tell what we do not know. So recall always returns seven, and you have to judge.
