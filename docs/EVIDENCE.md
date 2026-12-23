@@ -1,8 +1,8 @@
 # What we measured, and what we got wrong
 
 This memory system has been in daily use by one AI assistant since early 2026. In December 2026 we spent a day trying to break
-it. This page says what we found, including the parts that make us look foolish. Every rule for passing or failing was
-written down before the results existed, except where we say so.
+it. This page says what we found, including the parts that make us look foolish. The rules for
+the main December tests were written down before their results existed. For every test, [the catalogue](../experiments/EXPERIMENTS.md) says when its rule was written, and where there was none.
 
 **Read the limits first.** One assistant, one store of about 8,000 memories at the time, one person's work. The judges were language
 models (two different ones, blind to what was being compared). In the newest tests (the sealed exam, the second test of the reminder, and what an ending leaves behind)
@@ -34,7 +34,7 @@ searches with. A memory that echoes it can look useful for that reason alone. So
 The difference shrinks to +2.5 points, 95% interval -1.1 to +6.4: **no longer certain**. (A bias the other way remains: at those moments the assistant had really been
 given the old method's results.) Believe the smaller number. It also says something humbler about recall as a whole: **about one result in seven helps with what comes next.**
 
-We keep the simple method because it is no worse, easier to explain, and does slightly better on our older test questions. Our clever one rested on a misread result. An earlier test had found that very
+We keep the simple method because it is no worse, easier to explain, and does slightly better on our older test questions (a comparison without a pass mark). Our clever one rested on a misread result. An earlier test had found that very
 short queries raise first-place hits from 3% to 82%, but that test chose the words *knowing the answer*. The same test had
 also tried the version one can really build, found it worse, and said so. We shipped it the next day.
 
